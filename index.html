@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CloudBank Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-gray-950 text-white">
+
+<div class="flex">
+
+<!-- Sidebar -->
+
+<div class="w-64 bg-gray-900 min-h-screen p-6">
+
+<h2 class="text-2xl font-bold mb-10">☁️ CloudBank</h2>
+
+<ul class="space-y-4 text-gray-300">
+
+<li class="hover:text-white cursor-pointer">Dashboard</li>
+<li class="hover:text-white cursor-pointer">Accounts</li>
+<li class="hover:text-white cursor-pointer">Transfers</li>
+<li class="hover:text-white cursor-pointer">Transactions</li>
+<li class="hover:text-white cursor-pointer">Analytics</li>
+
+</ul>
+
+</div>
+
+
+<!-- Main Content -->
+
+<div class="flex-1 p-10 space-y-6">
+
+
+<!-- Top Cards -->
+
+<div class="grid grid-cols-3 gap-6">
+
+<div class="bg-gray-900 p-6 rounded-xl">
+<h3 class="text-gray-400">Total Balance</h3>
+<h1 class="text-3xl mt-2 font-bold">$12,450</h1>
+</div>
+
+<div class="bg-gray-900 p-6 rounded-xl">
+<h3 class="text-gray-400">Monthly Income</h3>
+<h1 class="text-3xl mt-2 font-bold text-green-400">$2,100</h1>
+</div>
+
+<div class="bg-gray-900 p-6 rounded-xl">
+<h3 class="text-gray-400">Monthly Spending</h3>
+<h1 class="text-3xl mt-2 font-bold text-red-400">$850</h1>
+</div>
+
+</div>
+
+
+<!-- Chart -->
+
+<div class="bg-gray-900 p-6 rounded-xl">
+
+<h3 class="mb-4">Transaction Analytics</h3>
+
+<canvas id="chart"></canvas>
+
+</div>
+
+
+<!-- Banking Actions -->
+
+<div class="grid grid-cols-2 gap-6">
+
+<div class="bg-gray-900 p-6 rounded-xl space-y-3">
+
+<h3>Create Account</h3>
+
+<input id="name" placeholder="Name"
+class="w-full p-2 rounded bg-gray-800">
+
+<input id="initial" placeholder="Initial Balance"
+class="w-full p-2 rounded bg-gray-800">
+
+<button onclick="createAccount()"
+class="bg-blue-600 w-full p-2 rounded">
+Create
+</button>
+
+</div>
+
+
+<div class="bg-gray-900 p-6 rounded-xl space-y-3">
+
+<h3>Deposit</h3>
+
+<input id="deposit_id"
+placeholder="Account ID"
+class="w-full p-2 rounded bg-gray-800">
+
+<input id="deposit_amount"
+placeholder="Amount"
+class="w-full p-2 rounded bg-gray-800">
+
+<button onclick="deposit()"
+class="bg-green-600 w-full p-2 rounded">
+Deposit
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+const ctx = document.getElementById('chart')
+
+new Chart(ctx, {
+type: 'line',
+data: {
+labels: ['Jan','Feb','Mar','Apr','May','Jun'],
+datasets: [{
+label: 'Transactions',
+data: [200,400,350,600,700,900],
+borderColor: '#3b82f6'
+}]
+}
+})
+
+</script>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
